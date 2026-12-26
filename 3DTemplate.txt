@@ -1,0 +1,571 @@
+DỰNG NHÂN VẬT 3D
+
+Hãy thực hiện lần lượt cả 14 phase dưới đây. Khi một tiêu chí chưa đạt, quay lại phần tạo ra lỗi và kiểm lại mọi phần bị ảnh hưởng.
+
+ĐẦU VÀO
+Điền ba mục sau trước khi bắt đầu. Có thể dùng đường dẫn hoặc tên tệp đính kèm cho hai mục hình ảnh.
+- Nơi lưu    [THƯ MỤC MỚI]
+- Ảnh cận mặt rõ nét, độ phân giải cao    [ẢNH CẬN MẶT]
+- Bản vẽ toàn thân nhìn từ trước, trái, phải và sau    [BẢN VẼ BỐN HƯỚNG]
+
+
+MỤC TIÊU VÀ THỨ TỰ ƯU TIÊN
+
+Hãy dùng C++ để dựng từ tư liệu được giao một nhân vật 3D có thể biểu diễn . Hướng đến chất lượng thương mại cao. Xuất GLB, tức tệp chứa mô hình 3D và dữ liệu đi kèm.
+
+- Chỉ dùng tư liệu được phép sử dụng. Sao lưu trước khi làm. Kiểm tra hạn mức và chi phí theo lượng dùng vì tác vụ có thể chạy lâu. Không tự phát sinh chi phí.
+- Tự chọn cấu trúc dữ liệu, công cụ và thư viện hỗ trợ. Phụ trách từ dựng, kiểm tra, đánh giá độc lập khi có điều kiện, sửa hoặc làm lại đến xác minh và bàn giao. Chủ động nâng chất lượng trong phạm vi được giao.
+
+Tám ưu tiên, xếp từ cao xuống thấp
+1. Duy trì những dấu hiệu giúp nhận ra đúng nhân vật trong tranh.
+2. Làm cho diện mạo nhìn thẳng khớp mẫu.
+3. Giữ nét duyên và vẻ tự nhiên của gương mặt khi quay sang các hướng khác.
+4. Dành công sức cho thể tích, đường lượn và độ tinh tế của mái tóc.
+5. Cân kích thước đầu với vóc người.
+6. Thể hiện đúng thiết kế quần áo, đồ đeo và sự khác biệt giữa các chất liệu.
+7. Đảm bảo dùng được khi biểu diễn. Kiểm tra biểu cảm, bộ xương và mức ảnh hưởng của mỗi xương lên từng điểm của lưới.
+8. Sau đó mới giảm tải hiển thị và tối ưu tài nguyên.
+
+CHUẨN CHUNG
+Ở cùng góc và cùng cỡ, mô hình phải cho cảm giác nhân vật vừa bước ra từ chính bức tranh. Giữ cá tính và vẻ dễ thương riêng, tránh áp một kiểu mặt anime đại trà. Tập trung nhiều nhất vào mặt và tóc, ưu tiên độ hoàn thiện hơn tốc độ.
+
+
+Phase 1 — Phân tích và đo đạc tranh gốc
+
+Xem toàn bộ tranh rồi phóng to từng vùng. Kết hợp quan sát với số đo. Dùng tranh cận mặt để xác định đường nét. Dùng bốn hình toàn thân để xác định tỷ lệ và chiều sâu. Nếu thiếu tranh cận độc lập, ghi rõ giới hạn và chỉ đo trên phần tư liệu gốc thực sự có.
+
+Khuôn mặt
+- Đo tổng chiều cao và bề ngang mặt rồi tính tỷ lệ giữa hai số đo.
+- Lập bảng bề ngang ở nhiều cao độ từ trán xuống hàm.
+- Lần đường biên qua trán, thái dương, hai má và cằm.
+- Đo độ cong của đường bao và ghi nơi má tròn nhất.
+- Đặt mốc ở chóp cằm. Ghi vị trí, bề ngang và độ tròn tại đó.
+- So hai nửa mặt để giữ lại những khác biệt trái và phải có chủ ý.
+
+Hai mắt
+- Ghi tâm, khoảng cách giữa hai mắt và tỷ lệ cao so với rộng của từng mắt.
+- Đánh dấu tọa độ và độ xiên ở cả khóe trong lẫn khóe ngoài.
+- Vẽ riêng đường cong của mí trên và mí dưới.
+- Tách phần có màu (mống mắt) và phần tối ở giữa (đồng tử). Đo dáng, kích cỡ và vị trí từng phần.
+- Lấy mẫu màu ở nhiều điểm trên mống mắt để biết hướng và độ chuyển màu.
+- Với từng đốm sáng trong mắt, ghi tâm, hình, kích thước và cường độ.
+- Đếm các nét và cụm mi. Ghi bề dày, hướng vuốt và dáng đầu mi.
+- Khoanh mức lộ của lòng trắng và phạm vi bóng phủ lên mắt.
+
+Chân mày, mũi, miệng và da
+- Vẽ lại cung mày theo đúng vị trí và độ dày.
+- Xác định vị trí, độ nhô và vùng bắt sáng của mũi.
+- Đo vị trí, độ rộng, đường cong môi và hướng của hai khóe.
+- Ghi độ nâng khóe môi và mức cười mà nét mặt thể hiện.
+- Tách sắc ửng, nét gạch chéo và các mảng bóng trên má.
+- Ghi cách màu da thay đổi từ vùng nhận sáng sang vùng tối.
+- Khoanh riêng vùng bóng do tóc chiếu lên mặt.
+
+Tóc
+- Phác bề mặt đầu dưới tóc và đánh dấu đường chân tóc.
+- Định vị ngôi và điểm xuất phát của từng lọn.
+- Lần đường bao riêng cho mỗi lọn lớn.
+- Đo độ dày mái, các khoảng hở và thứ tự chồng lớp.
+- Theo đường rủ của tóc từ thái dương xuống dọc hai má.
+- Đánh dấu chỗ chia nhánh và mức thu nhỏ ở ngọn.
+- Đo khoảng phồng phía trên đỉnh và phía sau đầu.
+- Lấy mẫu dải sáng, ánh hắt, bóng tối và các bước chuyển màu.
+
+Thân và đồ mặc
+- Ghi tỷ lệ đầu so với người và tỷ lệ giữa vai, ngực, thân, hông, chân.
+- Đặt mốc ở nơi đầu nối vào cổ và cổ chuyển sang vai.
+- Vẽ đường bao toàn người từ trước, hai bên và sau.
+- Phân tích cấu tạo từng lớp áo quần, bề dày và chất vải.
+- Mô tả hình khối, vị trí gắn và cách từng phụ kiện nối với phần đỡ.
+
+Lưu căn cứ cho các lần đối chiếu
+- Nếu cần, tạo thêm ảnh để nghiên cứu góc thiếu. Đánh dấu phần ước lượng, nhất là khối sọ bị tóc che. Khi ảnh bổ sung mâu thuẫn với tranh, dùng tranh làm chuẩn.
+
+KẾT QUẢ CẦN LƯU
+Lưu bảng kích thước, tọa độ các mốc nhận diện, đường bao và bảng màu theo từng góc. Người dựng phải tìm lại được căn cứ cho mỗi quyết định tạo hình khi kiểm tra bản xuất.
+
+
+Phase 2 — Thiết kế khối 3D và cách dựng lại từng phần
+
+Tổ chức dữ liệu và mã nguồn để thay riêng từng bộ phận, xuất lại và phục hồi một phiên bản trước mà vẫn giữ các phần đã đạt. Chọn các kỹ thuật dưới đây theo nhu cầu.
+
+Các kỹ thuật tùy theo nhu cầu tạo hình
+- Tăng mật độ lưới ở vùng cần chuyển cong mượt.
+- Dùng nội suy giữa các mặt cắt để dựng khối liên tục.
+- Dùng đường cong điều khiển (spline) cho những nét uốn dài.
+- Tách lưới từng lọn tóc để thay hình mà vẫn giữ các lọn khác.
+- Gán tọa độ UV để đặt đúng vùng ảnh lên bề mặt.
+- Dùng ảnh bề mặt có độ phân giải đủ cao để giữ nét ở cự ly gần.
+- Phối màu trực tiếp trên các đỉnh lưới khi cần sắc độ cục bộ.
+- Chỉnh hướng bề mặt tại đỉnh (pháp tuyến) để điều khiển cách khối nhận sáng.
+- Tạo mảng sáng tối bám theo phong cách minh họa của tranh.
+- Có thể dùng lớp lưới riêng để tạo nét viền.
+- Dùng vật liệu mô phỏng cách ánh sáng tương tác với bề mặt (PBR) ở nơi cần phản ứng theo đèn.
+- Dùng vật liệu giữ nguyên màu vẽ khi đổi ánh sáng (Unlit) ở nơi thích hợp.
+- Tạo các dáng biến hình của lưới (morph target) để điều khiển biểu cảm.
+- Gắn lưới với bộ xương và phân bố ảnh hưởng của các khớp lên từng đỉnh (skinning).
+
+Vật liệu và chiều sâu
+- Khai thác màu, họa tiết và chất bề mặt từ tranh cho ảnh phủ lên từng vùng tương ứng. Kiểm tra chiều sâu thật bằng cách quay đủ 360°.
+
+Bốn cách làm phải loại bỏ
+- Dựng mảng phẳng chỉ thuyết phục ở một vị trí máy ảnh.
+- Thay khối mặt bằng nguyên bức chân dung dán lên đầu.
+- Dùng hướng nhìn của máy ảnh để giấu lỗi hình thể.
+- Tút riêng ảnh minh chứng rồi giữ nguyên lỗi trong mô hình.
+
+ĐIỀU KIỆN VỀ CẤU TRÚC
+Từng phần có thể sửa và dựng lại. Khi đổi góc, chính khối, màu và chuyển động của mô hình tạo nên hình ảnh. Nếu lỗi xuất hiện sau khi xoay, sửa dữ liệu 3D tại nguồn.
+
+
+Phase 3 — Tái hiện khuôn mặt chính diện · Ưu tiên cao nhất
+
+Xử lý mặt nhìn thẳng thành một công đoạn riêng. Đặt ảnh từ GLB và tranh cận trên cùng khung. Khóa góc nhìn, bố cục, kích thước đầu và độ phân giải trước khi đo. Nếu thiếu tranh cận, dùng vùng mặt trong tranh gốc ở độ phân giải thật, ghi rõ mốc nào không đủ rõ để đo.
+
+Tám cách đối chiếu
+1. Đặt hai ảnh cạnh nhau để so ấn tượng chung.
+2. Phủ một ảnh mờ lên ảnh còn lại để thấy độ lệch vị trí.
+3. Chồng riêng đường biên để kiểm dáng mặt và tóc.
+4. Tạo ảnh sai khác để khoanh vùng thay đổi.
+5. Phóng to từng bộ phận và so ở cùng mức phóng.
+6. So tọa độ của các mốc đã lưu từ Phase 1.
+7. Đối chiếu cả màu lẫn độ sáng tối của cùng một vùng.
+8. Chuyển nhanh qua lại giữa hai ảnh để tìm nét nhảy vị trí hoặc đổi dáng.
+
+Mắt phải giữ được sức sống
+- So với mẫu, vị trí và kích cỡ hai mắt phải tự nhiên.
+- Kiểm dáng từng khóe trong và ngoài so với mắt tương ứng trên tranh.
+- Đường kính và màu mống mắt phải sát mẫu.
+- Mắt có chiều sâu, độ trong và ánh phản chiếu sống động.
+- Tâm và kích thước đốm sáng phải đúng với tranh.
+- Nét mi mượt, mảnh dần ở đầu và không cụt.
+- Mí ôm mắt, không hở thành viền lạ.
+- Loại cảm giác tròng phẳng, ánh nhìn đờ hoặc thiếu biểu cảm.
+
+Khuôn mặt phải giữ đúng nhân vật
+- Chồng đường bao toàn mặt để tìm vùng còn lệch.
+- Giữ độ đầy của má và độ thu của cằm gần với tranh.
+- Kiểm riêng vị trí, bề ngang và nét biểu cảm của mũi, miệng.
+- Nụ cười còn đúng vẻ duyên của nhân vật.
+- Sắc da, má hồng và mảng bóng hài hòa, hợp với nguồn sáng.
+- Người xem vẫn cảm nhận cùng độ tuổi và thần thái như trong mẫu.
+
+Mái tóc phải đóng khung gương mặt đúng cách
+- Khớp dáng mái chính và điểm kết thúc của từng ngọn.
+- Các lọn phủ mắt phải đúng vị trí và thứ tự chồng.
+- Dải sáng bám đúng vùng và chảy theo hướng trong tranh.
+- Khi phóng to vẫn thấy các lọn nhỏ và độ mảnh ở ngọn.
+- Độ phồng của tóc và khoảng mặt lộ ra tương ứng với mẫu.
+
+Mốc tham khảo cho tranh cận gốc 1254 × 1254 px
+1. Các mốc chính trên mặt — độ lệch vị trí khoảng 1–3 px.
+2. Đường bao cằm — độ lệch vị trí trung bình khoảng 1 px.
+3. Đốm phản sáng chính trong mắt — độ lệch tâm khoảng 1–2 px.
+
+- Đặt mục tiêu riêng cho từng đại lượng đo được theo độ phân giải thật, đặc điểm nét vẽ và cách lấy mốc. Các số trên dùng để tham khảo. Phóng lớn tranh nhỏ không làm tăng độ chính xác của tranh. Nếu sai số giảm mà gương mặt mất duyên, xem lại cả phép đo và cách dựng.
+
+MỐC CẦN GIỮ
+Dựng, xuất, chụp từ GLB, đối chiếu và sửa cho tới khi bản chính diện giữ được thần thái và chi tiết của mẫu. Lưu riêng phiên bản chính diện tốt nhất để các lần chỉnh tiếp theo luôn có ảnh và mô hình làm chuẩn.
+
+
+Phase 4 — Hoàn thiện khối mặt từ mọi hướng · Ưu tiên cao nhất
+
+Xoay đầu qua các hướng để kiểm tra quan hệ giữa hốc mắt, gò má, mũi, miệng và cằm. Vừa giữ bề ngang mặt nhìn thẳng vừa làm cho các khối chuyển tiếp tự nhiên ở góc nghiêng.
+
+Má, cằm và cổ
+- Giữ nguyên bề ngang má ở góc thẳng đã chốt.
+- Từ dưới mắt đến phía ngoài khóe môi phải có đủ độ dày.
+- Gò má chuyển liên tục xuống nửa dưới của má.
+- Má bo tròn dần về chóp cằm.
+- Nhìn từ trên xuống, má vẫn đầy tự nhiên.
+- Khi vừa quay sang bên vừa nhìn từ trên, kiểm riêng độ tròn của má xa.
+- Bên ngoài mỗi khóe môi vẫn còn một khoảng má hợp lý.
+- Đường bao không xuất hiện hõm cục bộ, khúc gãy hoặc bậc.
+- Nhìn ngang, má không rút đột ngột vào trong.
+- Tránh đẩy má căng đến mức làm khuôn mặt trông béo hơn tranh.
+- Cằm không thành mũi nhọn hay đáy bẹt.
+- Mặt dưới cằm nối êm vào cổ.
+- Tạm ẩn tóc và ảnh màu để xác nhận khối trần vẫn tự nhiên. Chiếu biên má ra ảnh từ nhiều hướng, đo độ lõm và chỗ đổi độ cong đột ngột. Khi cần, chỉnh chiều sâu và hình mặt cắt riêng theo từng cao độ.
+
+Mắt nhìn nghiêng và nhìn từ trên
+- Quay chéo để kiểm mống mắt có bị cắt mất một phần bất thường hay không.
+- Lòng trắng không lộ quá mức khi đổi góc.
+- Mí đi theo bề mặt cầu mắt.
+- Tròng và hàng mi bám đúng lớp, không tách ra và lơ lửng trước mặt.
+- Nhãn cầu không bị tụt vào hốc.
+- Nhìn ngang, mắt vẫn có khối tự nhiên.
+- Nhìn từ trên xuống, hướng nhìn của nhân vật vẫn thuyết phục.
+- Hai mắt cùng hướng đích, không có cảm giác mỗi mắt nhìn một phía.
+
+Mũi và miệng
+- Kiểm mũi nhìn nghiêng để tránh đẩy quá nhô.
+- Khi xoay chéo, chân và đỉnh mũi vẫn đúng vị trí và cao độ.
+- Môi đi theo bề mặt cong của khuôn mặt.
+- Hai khóe không bị kéo sát biên ngoài của má.
+- Nụ cười giữ cùng sắc thái khi đổi góc.
+- Dưới môi không xuất hiện nét thứ hai ngoài ý muốn.
+- Thử phát âm để kiểm tra độ đầy quanh khóe miệng và quan hệ với má.
+
+KHI CHÍNH DIỆN KÉM ĐI
+Đối chiếu lại mốc tốt nhất ở Phase 3 sau mỗi lần sửa khối. Nếu góc nghiêng khá hơn còn chính diện kém đi, tìm nguyên nhân và chỉnh tiếp để cả hai hướng đều giữ được nét riêng.
+
+
+Phase 5 — Dựng và kiểm tra từng lớp tóc
+
+Tóc quyết định nhiều đến sức hút của nhân vật. Quan sát từ trước, hai bên, sau và từ trên để theo hướng tóc mọc. Đánh giá cả khối lớn, từng lọn và các sợi tạo nét riêng.
+
+Chín yêu cầu về hình dáng và màu tóc
+- Hướng mọc của tóc đi ra từ bề mặt đầu một cách tự nhiên.
+- Đường cong của mỗi lọn liền mạch từ nơi mọc đến tận ngọn.
+- Ngôi chia tóc hợp lý, chân lọn bám đúng nơi mọc.
+- Biến đổi bề rộng, độ dày và độ cong giữa các lọn.
+- Lớp trước sau hợp với hướng rủ và độ chồng tự nhiên.
+- Lọn thu nhỏ dần ở cuối, giữ nét mềm và mảnh.
+- Chia nhánh ngọn và bổ sung lọn phụ mảnh theo tranh.
+- Giữ độ phồng hợp lý ở vòm đầu và phía sau.
+- Dải phản quang và bước chuyển màu theo chiều lọn phải đúng với mẫu.
+
+Dấu hiệu cần sửa ngay trên mô hình
+- Tóc có cảm giác như một chiếc mũ đặt lên đầu.
+- Có khoảng trống giữa lớp tóc và bề mặt đầu.
+- Đỉnh nổi cục hoặc gợn thành bậc.
+- Chân mái bị nhấc khỏi trán.
+- Lọn dẹt như tấm, thẳng cứng như que hoặc thành cục đặc.
+- Đầu lọn cụt như bị cắt ngang giữa chừng.
+- Độ dày bất thường khi nhìn ngang.
+- Tóc chìm vào má hoặc xuyên vào mắt.
+- Khi xoay, lọn bên xa thò bất thường qua biên má.
+- Tóc dọc mặt gãy khúc ngoài ý muốn.
+- Ảnh phủ lên tóc bị giãn ở hai bên đầu.
+- Dải sáng đứt hoặc thành sọc lạ.
+
+Kiểm lại sau khi chỉnh mặt
+- Mỗi khi đổi hình má hay mặt, bắt buộc khớp lại vị trí, độ uốn, bề dày và chỗ chạm của các lọn ôm mặt. Nếu có đồ cài tóc, tai nghe hoặc hai bím, xoay kiểm cả chân gắn lẫn phần nối.
+
+MỨC CẦN ĐẠT
+Có thể lần mỗi lọn từ chân đến ngọn ở các góc cần thấy. Tóc bám đầu tự nhiên, có lớp, không va xuyên vùng mắt má và vẫn để lộ đúng phần mặt của mẫu.
+
+
+Phase 6 — Cân đầu, thân, trang phục và phụ kiện
+
+Giữ bản mặt đã chọn. Đặt bốn ảnh toàn thân từ mô hình cạnh bốn hình vẽ, cùng bố cục và cỡ người. Quan sát toàn dáng trước rồi kiểm theo từng vùng.
+
+- So số lần chiều cao đầu nằm trong chiều cao toàn người.
+- Kiểm riêng kích thước đầu khi đặt cạnh bản vẽ cùng tỷ lệ.
+- Đo cổ theo chiều dài và bề dày.
+- Kiểm khoảng hở từ cằm đến mép cổ áo.
+- Đo bề ngang qua hai vai.
+- Đối chiếu tỷ lệ giữa phần thân và hông.
+- So đường nét cánh tay, bàn tay và từng ngón.
+- So cả chiều dài lẫn bề dày hai chân.
+- Kiểm cấu tạo, số lớp và bề dày áo quần.
+- Đối chiếu phom giày hoặc bốt.
+- Chồng đường bao toàn người, tính cả phần tóc.
+- Phụ kiện có độ nổi và được gắn hợp lý vào lớp đỡ.
+- Trong giới hạn ảnh cho phép, đo phần đường bao khớp nhau, khoảng sai lệch biên và kích thước từng bộ phận. Nêu sai lệch nằm ở đâu, không chỉ ghi một tỷ lệ chung.
+
+KIỂM LẠI CẢ NGƯỜI
+Việc chỉnh mặt không được phá cân đối toàn thân. Nếu đầu đúng khi nhìn gần nhưng lệch khi nhìn cả người, kiểm lại kích thước đầu, cổ và vai rồi so cả cận lẫn toàn cảnh.
+
+
+Phase 7 — Kiểm tra nhiều góc trên chính tệp GLB đã xuất
+
+Nạp tệp GLB đã xuất trong trình xem, chụp hình từ mô hình thật và lưu góc máy tương ứng. Hình trong phần mềm dựng chỉ là tư liệu phụ trợ.
+
+Các góc quan sát cơ bản
+- Đặt máy ngang mặt, chụp thẳng ở 0°.
+- Quay sang trái rồi phải, mỗi phía ở 15°, 30°, 45°, 60° và 90°.
+- Đi vòng về sau ở góc 135° cho cả hai phía.
+- Chụp thẳng sau lưng ở 180°.
+- Từ phía trước, nhìn xuống lần lượt ở 15°, 30°, 45°, 60° và 80°.
+- Đưa máy lên thẳng đỉnh đầu nhìn xuống ở 90°.
+- Đặt máy thấp nhìn lên ở 15°, 30° rồi 45°.
+
+Cận mặt ở đủ 28 tổ hợp
+- Ở mỗi mức nhìn xuống 22°, 35°, 45° và 55°, chụp bảy hướng ngang gồm chính giữa 0°, trái và phải 30°, trái và phải 45°, trái và phải 60°. Dùng cùng cỡ mặt để so giữa các hướng.
+
+Mười một góc phải soi kỹ hơn trong 28 tổ hợp
+- Chính giữa, nhìn xuống 35°.
+- Xoay 45° về từng phía, nhìn xuống 35°.
+- Xoay 30° về từng phía, nhìn xuống 45°.
+- Xoay 45° về từng phía, nhìn xuống 45°.
+- Xoay 60° về từng phía, nhìn xuống 35°.
+- Xoay 60° về từng phía, nhìn xuống 45°.
+- Ở mỗi góc này, kiểm má hóp, độ dày mặt, khoảng từ khóe môi ra đường biên, mắt méo và tóc mai thò ra. Lia máy liên tục qua các góc để thấy cả biến dạng thoáng qua giữa hai lần chụp.
+
+Mười sáu vùng cần mở lớn và xem bằng mắt
+1. Toàn mặt để đánh giá thần thái.
+2. Cả hai mắt để so ánh nhìn.
+3. Từng hàng mi và đường mí.
+4. Mũi và vùng bao quanh miệng.
+5. Hai má, kể cả má xa máy.
+6. Cằm và phần khuất bên dưới cằm.
+7. Toàn bộ tóc mái.
+8. Chân mái cùng ngôi chia tóc.
+9. Vòm tóc trên đỉnh.
+10. Tóc hai bên đầu.
+11. Các lớp phía sau đầu.
+12. Đồ cài tóc, tai nghe, chi tiết trang trí và nơi gắn từng món.
+13. Cổ cùng mép cổ áo.
+14. Hai bàn tay và từng ngón.
+15. Các lớp đồ mặc và đồ đeo.
+16. Chân, bàn chân và giày.
+
+CÁCH XÁC NHẬN
+Mở lớn từng ảnh cần kiểm và đánh giá trực tiếp. Ghi lại góc, vùng lỗi và hình minh chứng. Tách ảnh đã chụp khỏi ảnh đã thực sự xem. Tìm và sửa nguyên nhân nếu một góc làm nhân vật mất khối hoặc lệch mẫu.
+
+
+Phase 8 — Thử biểu cảm và vận động trên bản xuất
+
+Triển khai các trạng thái sau trong khả năng của hệ thống rồi kích hoạt sau khi nạp GLB. Nhân vật phải giữ nét tự nhiên và sức hút cả trong lúc chuyển động.
+
+Các trạng thái cần kích hoạt
+- Ghi lại mặt nghỉ làm mốc đối chiếu.
+- Chuyển sang cười nhẹ.
+- Lần lượt thử vui, giận, buồn và hạnh phúc.
+- Chuyển sang ngạc nhiên. Quan sát cả quá trình chuyển giữa các nét mặt.
+- Chớp riêng mắt trái rồi riêng mắt phải.
+- Thử khép kín cả hai mắt.
+- Dừng giữa chuyển động ở các mức khép 25%, 50% và 75%.
+- Cho mắt nhìn lên, xuống, sang trái và sang phải.
+- Thử riêng từng khẩu hình a, i, u, e, o.
+- Lặp lại từng âm trong lúc mỉm cười.
+- Nghiêng đầu sang mỗi bên.
+- Gật đầu và kiểm thêm lúc quay cổ.
+- Cử động cánh tay và từng ngón.
+- Xem các phép thử từ phía trước, chéo trái và phải, nhìn ngang và chếch từ trên.
+
+Những lỗi cần tìm trong chuyển động
+- Phần tròng lọt qua vùng đáng lẽ đã được mí che khi mắt khép dở.
+- Mí hoặc lông mi hiện thành hai lớp.
+- Nhãn cầu tụt vào trong khi đổi nét mặt.
+- Khóe môi chạy lệch ngoài ý muốn.
+- Miệng bị ép phẳng khi nói.
+- Má lõm lúc cười.
+- Tóc hay vải xuyên qua bộ phận khác khi cổ quay.
+
+KIỂM LẠI SAU KHI SỬA
+Mỗi cử động phải có bằng chứng từ bản GLB, nhất là ở các mức trung gian và khi ghép cười với nói. Nêu riêng động tác chưa hỗ trợ hoặc chưa kiểm. Sau khi sửa, phát lại đúng động tác từ đúng góc từng lộ lỗi.
+
+
+Phase 9 — Đánh giá độc lập và đối chứng với tự đánh giá
+
+Khi có điều kiện, chuyển tranh gốc cùng ảnh chụp từ GLB cho người hoặc tác nhân độc lập có chuyên môn để đánh giá nghiêm khắc. Giữ kín phần tự chấm cho đến khi bên độc lập đã nêu phát hiện riêng.
+
+Bốn vai trò khuyến nghị
+1. So các nét định danh và tỷ lệ với tranh mẫu.
+2. Đánh giá chiều sâu, vẻ tự nhiên và nét duyên của mặt.
+3. Rà chân tóc, khối tóc và lỗi xuất hiện theo góc quan sát.
+4. Xem mức dùng được khi biểu diễn như một VTuber.
+
+Mỗi nhận xét cần đủ tám thông tin
+1. Góc máy hoặc tổ hợp góc làm lộ vấn đề.
+2. Bộ phận và vị trí bị ảnh hưởng.
+3. Chi tiết nào lệch so với tranh.
+4. Biểu hiện cụ thể khiến người xem thấy gượng.
+5. Mức độ nghiêm trọng đối với sản phẩm.
+6. Nguyên nhân dự kiến, ghi rõ phần suy đoán.
+7. Biện pháp cải thiện cần thử.
+8. Điều đang tốt cần bảo vệ khi sửa.
+
+- Người dựng tự rà theo cùng mẫu. Sau đó tập hợp hai phía, mở lại ảnh thật để kiểm chứng, xử lý góp ý có căn cứ và ghi kết quả kiểm lại.
+
+CÁCH GHI KẾT QUẢ
+Tách rõ nhận xét độc lập với phần tự chấm. Khi không có bên duyệt, ghi “chưa có đánh giá độc lập”. Phép kiểm định dạng tệp không thay thế đánh giá tạo hình.
+
+
+Phase 10 — Tự kiểm từ góc nhìn của người nhận
+
+Đây là lần kiểm tra quan trọng trước khi giao. Hãy mở bản giao như lần đầu nhìn thấy nó và hình dung phản ứng của người nhận. Bắt đầu từ ấn tượng chung. Dùng những câu hỏi sau để tìm lỗi có thể quan sát được.
+
+Mười bảy tình huống người dùng có thể nhận ra
+1. Nhìn thoáng qua, nét riêng nào trên mặt khác mẫu?
+2. Dáng mắt hoặc độ lấp lánh có đổi không?
+3. Góc thẳng còn có thể giống hơn ở chi tiết nào?
+4. Khi nhìn chéo, vẻ đáng yêu của nhân vật có giảm?
+5. Đặt máy cao ngay trước mặt có thấy má lõm?
+6. Vừa nâng máy vừa xoay sang bên có làm má xa lép đi?
+7. Nhìn ngang, mặt có thiếu chiều sâu?
+8. Đầu cằm trông có sắc quá không?
+9. Hai má hoặc cả mặt có vẻ bị thổi phồng?
+10. Tóc có trông giống một chiếc mũ đội lên đầu không?
+11. Chân mái bám vào trán có hợp lý?
+12. Đuôi lọn có dày cộm hay cụt?
+13. Tóc mai có đâm vào mặt?
+14. Vòm tóc phía trên có chỗ gượng?
+15. Mặt có bị vỡ khi đổi cảm xúc?
+16. Việc làm đẹp phần đầu có khiến cả người kém cân đối?
+17. Trong cảnh trình diễn thường dùng, điểm nào còn làm nhân vật thiếu độ hoàn thiện chuyên nghiệp?
+
+- Tự tìm cả vấn đề chưa nêu ở trên. Khi ảnh cho thấy một lỗi mà người dùng dễ nhận ra, chủ động xử lý ngay trong phạm vi được giao.
+
+KIỂM LẠI SAU KHI SỬA
+Kiểm lại ở chính góc và trạng thái đã phát hiện lỗi. Không bịa nhận xét cho đủ danh sách hoặc sửa tùy tiện phần đang hoạt động tốt.
+
+
+Phase 11 — Lặp lại việc sửa và giữ những phần tốt nhất
+
+Luôn kiểm tra và cải tiến sau lần dựng đầu tiên. Tổ chức mỗi vòng để biết thay đổi nào giúp nhân vật đẹp hơn và thay đổi nào làm mất chi tiết đã đạt.
+
+Một vòng gồm 13 bước
+1. Dựng hoặc chỉnh phần đã xác định.
+2. Xuất bản thử thành GLB.
+3. Lưu phiên bản có thể quay lại.
+4. Mở lại chính tệp vừa xuất.
+5. Chụp nhân vật từ nhiều hướng.
+6. Đặt cạnh tranh gốc.
+7. Đặt cạnh bản tốt nhất đã có của vùng đang sửa.
+8. Tự đánh giá bằng mắt và số đo.
+9. Đối chiếu đánh giá độc lập khi có điều kiện như Phase 9.
+10. Khoanh rõ lỗi có thật.
+11. Tìm nguyên nhân trong dữ liệu dựng, khối, màu hoặc chuyển động.
+12. Sửa nguyên nhân đã xác nhận.
+13. Tái hiện tình huống cũ và kiểm tra hiệu quả, kể cả các góc từng đạt.
+
+Nhật ký của từng phiên bản
+- Phần đã thay đổi.
+- Lý do thực hiện thay đổi.
+- Bộ phận dự kiến sẽ đẹp hơn.
+- Cặp ảnh đối chiếu trước và sau.
+- Điểm thực sự tốt hơn trên kết quả mới.
+- Điểm kém đi so với lần trước.
+- Lỗi mới phát sinh, nếu có.
+- Quyết định giữ hoặc bỏ bản thử.
+- Khi chụp trước và sau, khóa cùng máy ảnh, góc, độ phân giải, biểu cảm và ánh sáng. Chỉ thay đổi yếu tố cần đánh giá.
+
+Giữ mốc tốt nhất riêng cho bảy nhóm
+1. Mặt nhìn thẳng.
+2. Hai mắt.
+3. Má và cằm.
+4. Mặt nhìn nghiêng.
+5. Mái tóc.
+6. Tỷ lệ toàn người.
+7. Biểu cảm.
+
+- Nếu bản mới mất ưu điểm cũ, tìm đúng nguyên nhân và chỉnh lại. Có thể phục hồi mốc cũ rồi thử một cách dựng khác.
+
+QUY TẮC DỪNG
+Không chốt ngay lần dựng đầu. Tiếp tục theo giá trị cải thiện thật và vấn đề còn tồn tại. Số vòng đã chạy không phải bằng chứng chất lượng.
+
+
+Phase 12 — Chấm chất lượng và xét điều kiện bàn giao
+
+Chấm riêng từng mục dưới đây. Mỗi điểm phải dẫn tới bằng chứng cụ thể như góc chụp, trạng thái, chi tiết trên tranh, số đo hoặc kết quả thử. Với phần thiếu bằng chứng, ghi “chưa kiểm” và nêu lý do.
+
+Mười bảy mục, mỗi mục một nhận xét có căn cứ
+1. Nhận diện — các dấu hiệu riêng của nhân vật có được giữ nguyên khi đặt cạnh tranh?
+2. Mặt nhìn thẳng — tỷ lệ và vị trí các mốc chính khớp mẫu đến đâu?
+3. Dáng mắt — độ mở, hai khóe, màu và cỡ tròng có giống?
+4. Thần thái của mắt — độ trong, ánh phản chiếu và cảm giác có sức sống ra sao?
+5. Khối mặt — các vùng trán, mắt, má, mũi, môi và hàm liên kết trong chiều sâu thế nào?
+6. Má và cằm — bề ngang, độ tròn và đường chuyển xuống cổ có tự nhiên?
+7. Góc chéo từ trên — mặt còn duyên và má xa còn đầy không?
+8. Góc ngang — mũi, môi, cằm và nhãn cầu còn nổi khối hợp lý?
+9. Đường bao tóc — cỡ khối lớn và vị trí lọn chủ đạo có khớp tranh?
+10. Chi tiết tóc — ngọn, nhánh, lớp tóc và dải sáng có tinh tế?
+11. Đỉnh và sau đầu — ngôi, điểm nối và độ phồng có hoàn chỉnh?
+12. Da và bóng — màu da, má ửng và ranh giới sáng tối có thuyết phục?
+13. Đồ mặc và chất liệu — có nhận ra cấu trúc vải, đồ trang trí và bề mặt khác nhau?
+14. Tỷ lệ toàn người — đầu, cổ, vai, tay, thân, hông và chân có cân?
+15. Biểu cảm — nét mặt và chuyển tiếp khi chớp, cười, nói có tự nhiên?
+16. Độ ổn định qua các góc — còn lỗi nào chỉ lộ khi quay, nhìn cao hoặc nhìn thấp?
+17. Khả năng dùng làm VTuber — các điều khiển, cử động và mức tải đã được thử đến đâu?
+
+Thang điểm áp dụng cho từng mục
+S  —  Rất cao. Quan sát kỹ vẫn gần như không tìm thấy điều cụ thể cần sửa.
+A  —  Chất lượng cao. Chỉ còn vài chi tiết nhỏ có thể trau chuốt.
+B  —  Có điểm yếu nhìn thấy rõ bằng mắt, cần cải thiện.
+C  —  Hình thể gượng rõ rệt hoặc có sai sót về cấu trúc.
+
+- Nhắm mức S cho mặt, mắt, má, tóc và vẻ tự nhiên khi đổi hướng nhìn. Nếu một mục quan trọng còn B hoặc C, trở về phase dựng liên quan, sửa rồi chạy lại các phép kiểm bị ảnh hưởng và chấm lại. Không dùng điểm trung bình để che một lỗi quan trọng.
+
+Bảy điều kiện quyết định bàn giao
+1. Diện mạo nhìn thẳng đã đủ sát tranh.
+2. Nhân vật giữ được sức hút khi quan sát ở nhiều hướng.
+3. Các sai sót nghiêm trọng về cấu trúc đã được xử lý.
+4. So với từng mốc tốt nhất, không có phần nào xuống chất lượng nghiêm trọng.
+5. Đã xem xét các góp ý độc lập quan trọng và áp dụng những điểm có căn cứ. Nếu thiếu lượt đánh giá độc lập, ghi rõ tình trạng này và để mục đó là “chưa kiểm”.
+6. Những cách cải thiện khả thi đã được thử đến mức có thể kết luận.
+7. Đã hoàn tất và kiểm tra lại kết quả kỹ thuật của Phase 13.
+
+QUY TẮC QUYẾT ĐỊNH
+Chưa chốt giao khi chưa đối chiếu đủ bảy điều kiện. Sau Phase 13, quay lại mục này để xác nhận. Nếu vướng giới hạn kỹ thuật, nêu phần còn thiếu, lý do và hậu quả. Không ghi đạt cho việc chưa thử, không mô tả một phép kiểm như đã chạy khi chưa thực hiện.
+
+
+Phase 13 — Xác minh kỹ thuật từ mã nguồn đến bản giao
+
+Thực hiện thật từng phép kiểm. Lưu kết quả theo tên tệp và phiên bản. Sửa lỗi ở nguồn, xuất lại và chạy lại các phép kiểm liên quan trước khi quyết định bàn giao.
+
+1. Biên dịch và chạy từ đúng bộ mã nguồn C++ sẽ giao, ở thư mục làm việc sạch.
+2. Dùng lần dựng đó tạo lại GLB.
+3. Nạp tệp vừa tạo trong trình đọc và xác nhận nhân vật hiển thị.
+4. Kiểm lưới còn nguyên các bộ phận, không mất mặt hoặc đứt nối ngoài ý muốn.
+5. Kiểm tọa độ đỉnh là số hữu hạn và chỉ số mỗi mặt trỏ tới đỉnh hợp lệ.
+6. Kiểm chiều sắp xếp mặt và hướng pháp tuyến để tìm bề mặt quay ngược.
+7. Tìm tam giác suy biến có diện tích bằng 0.
+8. Đối chiếu vật liệu, ảnh màu, vùng gán và khả năng nạp ảnh khi chuyển thư mục.
+9. Rà UV, tức tọa độ dùng để phủ ảnh, xem có lệch, co về một điểm hay chồng sai chủ ý không.
+10. Kiểm tên các khớp, xương gốc và quan hệ cha con trong bộ xương.
+11. Kiểm trọng số tác động lên đỉnh, tổng trọng số và vùng bị kéo khi khớp xoay.
+12. Kiểm ma trận gắn lưới với xương (bind) bằng cách đối chiếu tư thế gốc và kết quả khi trả xương về tư thế nghỉ.
+13. Kích hoạt từng dáng biến hình và kiểm tra nó làm dịch đúng vùng trên lưới.
+14. Phát lại các biểu cảm, tổ hợp khẩu hình và tư thế ở Phase 8.
+15. Chạy glTF Validator trên từng tệp GLB. Giữ báo cáo và nêu lỗi, cảnh báo cùng cách xử lý.
+16. Mở trình xem khi không có mạng, thử các thao tác ở Phase 14.
+17. Đối chiếu dữ liệu nhân vật trong trình xem với tệp GLB giao rời, dùng mã kiểm tra tệp khi có thể.
+18. Xem lại ngoại hình từ mọi hướng, kể cả các góc khó và các vùng đã sửa.
+
+- Hoàn thiện bản chi tiết cao trước. Nếu có thể giữ chất lượng, tạo thêm bản nhẹ, kiểm từng tệp và so lại diện mạo, nét mặt, khớp và cử động ở cùng điều kiện. Nêu phần đã giảm và hệ quả nhìn thấy được.
+
+TRƯỚC KHI ĐÓNG GÓI
+Bằng chứng phải thuộc về đúng tệp cuối. Xác nhận có thể dựng lại và mở xem, giải thích mọi chênh lệch còn tồn tại rồi trở về bảy điều kiện ở Phase 12. Chỉ sau đó mới đóng gói bản được chọn.
+
+
+Phase 14 — Bàn giao và xác nhận tệp tại nơi nhận
+
+Đặt kết quả ở thư mục mới đã chỉ định. Giữ nguyên tranh và các lần dựng trước. Đối chiếu đủ 15 đầu mục dưới đây. Khi một hạng mục có điều kiện chưa làm được, ghi rõ tình trạng và lý do.
+
+Mười lăm đầu mục cần đối chiếu
+1. Mô hình GLB hoàn chỉnh, giữ chi tiết cao nhất đã duyệt.
+2. GLB nhẹ hơn nếu có thể giữ được chất lượng như yêu cầu ở Phase 13.
+3. Mã nguồn C++ đầy đủ, có thể chỉnh từng phần và tạo lại kết quả.
+4. Các thư viện đã dùng, phiên bản và hướng dẫn biên dịch, chạy, xuất tệp.
+5. Trình xem nhân vật 3D hoạt động khi ngắt mạng.
+6. Ảnh so sánh mô hình hoàn chỉnh với tranh thiết kế ở cùng góc và tỷ lệ.
+7. Bộ ảnh quan sát từ nhiều hướng của bản xuất.
+8. Ảnh cận dùng để xem riêng gương mặt, mắt, tóc và hai má.
+9. Cặp ảnh ở cùng điều kiện cho thấy thay đổi trước và sau từng lần sửa đáng kể.
+10. Ảnh kiểm tra nét mặt và các dáng người.
+11. Nhật ký dựng, lịch sử các bản và quyết định giữ hay bỏ.
+12. Bản tự đánh giá và kết quả đánh giá độc lập, phân biệt rõ nguồn nhận xét.
+13. Kết quả xác minh cuối gắn với các tệp được giao.
+14. Danh sách hạn chế đã biết, tác động và hướng xử lý về sau.
+15. Dữ liệu giúp chuyển sang VRM, gồm quy ước hướng, xương và cách gắn các biểu cảm.
+
+Mười ba nhóm thao tác của trình xem ngoại tuyến
+1. Quay quanh nhân vật theo hướng bất kỳ.
+2. Thu nhỏ và phóng lớn.
+3. Dịch khung hình theo cả chiều ngang và dọc.
+4. Gọi nhanh các góc thẳng, chéo, bên, sau và nhìn thẳng xuống đỉnh đầu.
+5. Đặt máy ở trên nhìn xuống và chéo từ trên bên trái hoặc bên phải.
+6. Chuyển giữa khuôn mặt, nửa người trên và toàn người.
+7. Chọn và đổi biểu cảm.
+8. Cho nhân vật chớp mắt.
+9. Điều khiển hướng của ánh nhìn.
+10. Chuyển hình miệng theo âm.
+11. Đổi phông nền.
+12. Ghi ảnh PNG có vùng nền trong suốt.
+13. Khôi phục góc nhìn và trạng thái ban đầu.
+
+- Nếu khả thi, bổ sung công cụ đối chiếu chạy ngoại tuyến để chồng ba nguồn gồm tranh gốc, bản trước sửa và bản sau sửa.
+
+KIỂM TẠI THƯ MỤC NHẬN
+Sau khi ghi bộ giao, mở đúng thư mục nhận. Kiểm lại tên, sự hiện diện, dung lượng và mã kiểm tra của từng tệp. Xác nhận bản đã kiểm chính là bản người dùng sẽ mở. Không ghi đè dữ liệu gốc hoặc bản từng được giữ.
+
+
+CÁCH TIẾP TỤC VÀ KIỂM LẠI LẦN CUỐI
+
+Hãy tiếp tục những phần có thể tự thực hiện trong phạm vi được giao ngay cả khi người dùng chưa phản hồi. Nếu cần, có thể làm quá 6 giờ. Không lấy mốc 6 giờ làm thời lượng tối thiểu hay lý do để dừng.
+
+- Lưu định kỳ tiến độ, hướng thiết kế, các mốc tốt nhất, vấn đề chưa giải quyết và việc kế tiếp. Đảm bảo có thể tiếp tục từ tệp đã lưu khi đổi môi trường hoặc khi phiên làm việc bị rút gọn.
+- Ưu tiên việc có tác dụng trực tiếp đến chất lượng. Khi tưởng đã xong, xem lại toàn bộ gói một lần nghiêm khắc như người nhận. Nếu còn điểm quan trọng có thể sửa, quay về đúng phase, thực hiện và xác minh lại để giảm số lần người dùng phải yêu cầu sửa.
